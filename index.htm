@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة كينج مريوط 2027 | King Marriott Academy VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0b0914;
+      --bg-2: #141024;
+      --card: #1b1530;
+      --crimson: #e11d48;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --border: rgba(245, 158, 11, 0.30);
+    }
+    * { box-sizing: border-box; font-family: "Cairo", system-ui, sans-serif; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(225, 29, 72, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 90% 100%, rgba(245, 158, 11, 0.14) 0%, transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(20, 16, 36, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+    }
+    .kma-emblem {
+      background: radial-gradient(circle at 30% 25%, #881337 0%, #141024 75%);
+      border: 2px solid rgba(245, 158, 11, 0.82);
+      box-shadow: 0 0 26px rgba(225, 29, 72, 0.28), inset 0 0 12px rgba(245, 158, 11, 0.18);
+    }
+    .fade-in { animation: fadeIn 0.3s ease-out forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .option-card input:checked + .option-label {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.16);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45);
+    }
+    .reader-content h4 {
+      color: #fde68a;
+      font-weight: 800;
+      font-size: 1rem;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .reader-content ul {
+      list-style: disc;
+      padding-right: 20px;
+      margin: 6px 0 10px;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+    .reader-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 0.85rem;
+    }
+    .reader-content th {
+      background: rgba(225, 29, 72, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      padding: 8px;
+      text-align: right;
+    }
+    .reader-content td {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 8px;
+      color: #e2e8f0;
+      background: rgba(11, 9, 20, 0.65);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .stat-tile {
+      background: linear-gradient(160deg, rgba(225, 29, 72, 0.16), rgba(20, 16, 36, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+    .stat-val { font-size: 1.05rem; font-weight: 900; color: #fde68a; line-height: 1.2; }
+    .stat-lbl { font-size: 0.72rem; color: #cbd5e1; margin-top: 3px; }
+    .callout-trap {
+      border-right: 4px solid #f43f5e;
+      background: rgba(244, 63, 94, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+      color: #fecdd3;
+    }
+    .callout-star {
+      border-right: 4px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 0.86rem;
+      color: #fef3c7;
+    }
+    .pill-nav-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(11, 9, 20, 0.85);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-nav-btn:hover, .pill-nav-btn.active {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      color: #0b0914;
+      border-color: transparent;
+    }
+    .flash-card {
+      background: rgba(20, 16, 36, 0.94);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin: 8px 0;
+    }
+    .answer-chip {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <header id="topBar" class="hidden sticky top-0 z-30 glass border-b border-amber-500/25">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <div class="kma-emblem w-12 h-12 rounded-full flex items-center justify-center shrink-0 overflow-hidden p-1">
+          <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="شعار معهد كينج مريوط">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#f59e0b" stroke-width="3" />
+            <polygon points="50,16 58,34 78,34 62,46 68,66 50,54 32,66 38,46 22,34 42,34" fill="#fde68a" opacity="0.9" />
+            <rect x="18" y="54" width="64" height="20" rx="5" fill="#0b0914" stroke="#f59e0b" stroke-width="2.2" />
+            <text x="50" y="68" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="900">KMA</text>
+            <text x="50" y="86" text-anchor="middle" fill="#fde68a" font-size="7.5" font-weight="800">2027</text>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-sm sm:text-base text-amber-200">منصة كينج مريوط (King Marriott Academy)</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300" id="sessionCodeBadge">كود الجلسة: --</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="logoutBtn" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800/90 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 border border-slate-700 transition cursor-pointer">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-10 min-h-[calc(100vh-76px)] flex flex-col justify-center">
+
+    <section id="loginScreen" class="w-full max-w-lg mx-auto fade-in">
+      <div class="glass rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/60">
+        <div class="flex flex-col items-center text-center mb-6">
+          <div class="kma-emblem w-24 h-24 rounded-full flex items-center justify-center p-2 mb-4">
+            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="شعار أكاديمية كينج مريوط">
+              <circle cx="60" cy="60" r="55" fill="none" stroke="#f59e0b" stroke-width="3.2" />
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#fde68a" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" />
+              <polygon points="60,18 68,38 90,38 72,50 78,72 60,58 42,72 48,50 30,38 52,38" fill="#fde68a" />
+              <rect x="18" y="58" width="84" height="24" rx="6" fill="#0b0914" stroke="#f59e0b" stroke-width="2.4" />
+              <text x="60" y="74" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="900">K.M.A.</text>
+              <text x="60" y="96" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="800">KING MARRIOTT 2027</text>
+            </svg>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-amber-200 border border-amber-400/40 mb-3">
+            King Marriott Academy • VIP 2027
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black text-white mb-2">بوابة ملخصات وامتحانات الكينج</h1>
+          <p class="text-slate-300/80 text-sm leading-relaxed">
+            أدخل كود الدخول المخصص لـ <span class="text-amber-300 font-bold">معهد كينج مريوط</span> لفتح الـ <span class="text-amber-300 font-bold">8 ملخصات</span> والامتحانات التفاعلية. الكود يُستخدم <span class="text-amber-300 font-bold">لمرة واحدة فقط</span>.
+          </p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="accessCodeInput" class="block text-sm font-bold text-amber-100 mb-2">كود الدخول (Access Code)</label>
+            <input id="accessCodeInput" type="text" autocomplete="off" placeholder="KING-XXXXXX" dir="ltr" class="w-full px-4 py-3.5 rounded-2xl bg-[#0b0914] border border-amber-500/35 text-amber-100 text-center font-bold tracking-widest uppercase placeholder:text-slate-500 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-amber-400/50 focus:border-amber-400 transition" />
+          </div>
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl gold-gradient text-[#0b0914] font-black text-base shadow-lg shadow-amber-500/20 hover:brightness-105 active:scale-[0.99] transition cursor-pointer">
+            تفعيل الكود ودخول المنصة
+          </button>
+        </form>
+
+        <div id="authMessage" class="hidden mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+
+        <div class="mt-6 pt-5 border-t border-slate-800/80 text-center space-y-2.5">
+          <p class="text-xs text-slate-300">تواصل مع مسؤول الدفعة للحصول على كود الكينج (<span class="text-amber-300 font-black">KING-XXXXXX</span>).</p>
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <a href="https://wa.me/201279000655" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/35 text-xs font-extrabold transition">واتساب: 01279000655</a>
+            <a href="tel:01279000655" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0b0914] hover:bg-slate-800 text-amber-200 border border-amber-500/30 text-xs font-extrabold transition">اتصال: 01279000655</a>
+          </div>
+        </div>
+      </div>
+      <div class="mt-5 flex items-center justify-center px-2 text-xs text-slate-400"><span>إعداد: moazelzoz</span></div>
+    </section>
+
+    <section id="mainApp" class="hidden w-full fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-amber-500/20">
+        <div class="flex flex-wrap gap-2">
+          <button data-tab="pdfs" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#0b0914] shadow-md shadow-amber-500/15 cursor-pointer transition">📚 ملخصات الكينج (8 مواد)</button>
+          <button data-tab="exams" class="tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#141024] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition">📝 الامتحانات التفاعلية (8 مواد)</button>
+        </div>
+        <div class="glass rounded-2xl px-4 py-2 text-xs font-bold text-slate-300">الامتحانات المنجزة: <span id="completedCount" class="text-amber-300 font-black">0 / 8</span></div>
+      </div>
+
+      <div id="pdfsTab" class="fade-in">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-black text-amber-200">ملخصات معهد كينج مريوط (VIP 2027)</h2>
+          <p class="text-slate-300/80 text-sm mt-1">محتوى حفظ مفصل + جداول مقارنة + فخاخ الامتحان + طباعة وحفظ PDF لجميع المواد الثماني.</p>
+        </div>
+        <div id="pdfCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div id="examsTab" class="hidden fade-in">
+        <div class="glass rounded-3xl p-5 sm:p-7 max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-amber-500/20">
+            <div>
+              <h2 id="examSubjectTitle" class="text-xl sm:text-2xl font-black text-amber-200">امتحان المادة</h2>
+              <p class="text-xs text-slate-400 mt-0.5">120 سؤالاً لكل مادة • تصحيح فوري + إظهار الإجابة الصحيحة + زر «خلصت ✓» للمقالي.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="topStopExamBtn" class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 text-xs sm:text-sm font-extrabold cursor-pointer transition">⏸️ عرض النتيجة الآن</button>
+              <select id="questionTypeFilter" class="px-3.5 py-2.5 rounded-xl bg-[#0b0914] border border-slate-700 text-amber-200 text-xs sm:text-sm font-bold">
+                <option value="all">كل الأنواع</option>
+                <option value="mcq">اختيارات فقط</option>
+                <option value="tf">صح وخطأ فقط</option>
+                <option value="essay">مقالي فقط</option>
+              </select>
+              <select id="subjectSelect" class="px-4 py-2.5 rounded-xl bg-[#0b0914] border border-amber-500/35 text-amber-100 text-sm font-bold"></select>
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <div class="flex justify-between text-xs font-bold text-slate-400 mb-1.5">
+              <span id="progressText">تمت الإجابة على 0 من 0</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="w-full h-2 bg-[#0b0914] rounded-full overflow-hidden border border-slate-800">
+              <div id="progressBar" class="h-full gold-gradient rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="questionsContainer" class="space-y-4"></div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <p id="saveStatusText" class="text-xs text-slate-400">يمكنك حفظ تقدمك واستكماله لاحقاً أو إيقاف الامتحان وعرض النتيجة.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="saveProgressBtn" class="px-4 py-3 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/35 font-extrabold text-xs sm:text-sm cursor-pointer transition">💾 حفظ التقدم واستكمال لاحقاً</button>
+              <button type="button" id="stopExamBtn" class="px-4 py-3 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/35 font-extrabold text-xs sm:text-sm cursor-pointer transition">⏸️ إيقاف الامتحان وعرض النتيجة</button>
+              <button id="submitExamBtn" class="px-7 py-3 rounded-2xl gold-gradient text-[#0b0914] font-black text-sm sm:text-base shadow-lg shadow-amber-500/20 cursor-pointer">تسليم الامتحان وتصحيح النتيجة</button>
+            </div>
+          </div>
+
+          <div id="resultBox" class="hidden mt-6 space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 py-6">إعداد: moazelzoz • King Marriott Academy 2027 • للتواصل: 01279000655</footer>
+
+  <div id="readerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass w-full max-w-3xl rounded-3xl p-5 sm:p-7 shadow-2xl border border-amber-400/40 max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b border-amber-500/25">
+        <div>
+          <span id="readerBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-amber-200 border border-amber-400/30 mb-1"></span>
+          <h3 id="readerTitle" class="text-lg sm:text-2xl font-black text-amber-200">عنوان الملخص</h3>
+        </div>
+        <button id="closeReaderBtn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-bold text-xl cursor-pointer shrink-0">×</button>
+      </div>
+
+      <div id="readerBody" class="reader-content py-4 overflow-y-auto flex-1 space-y-2"></div>
+
+      <div class="pt-3 border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-2">
+        <div id="readerSectionPills" class="flex flex-wrap gap-1.5">
+          <button type="button" data-sec="full" class="pill-nav-btn active">الملخص كامل</button>
+          <button type="button" data-sec="overview" class="pill-nav-btn">نظرة سريعة</button>
+          <button type="button" data-sec="rules" class="pill-nav-btn">حفظ وقواعد</button>
+          <button type="button" data-sec="tables" class="pill-nav-btn">جداول المقارنة</button>
+          <button type="button" data-sec="traps" class="pill-nav-btn">فخاخ الامتحان</button>
+          <button type="button" data-sec="bank" class="pill-nav-btn">بنك الأسئلة</button>
+        </div>
+        <button type="button" id="toggleAnswersBtn" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-extrabold border border-emerald-400/35 cursor-pointer">إخفاء / إظهار الإجابات</button>
+      </div>
+
+      <div class="pt-3 mt-2 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+          <input id="readerSearchInput" type="text" placeholder="ابحث داخل الملخص..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl bg-[#0b0914] border border-slate-700 text-amber-100 text-xs sm:text-sm" />
+          <button type="button" id="readerDownloadLink" class="px-4 py-2 rounded-xl bg-[#0b0914] hover:bg-slate-800 text-amber-200 text-xs sm:text-sm font-bold border border-amber-500/30 cursor-pointer">حفظ / طباعة PDF</button>
+        </div>
+        <button id="readerStartExamBtn" class="px-5 py-2.5 rounded-xl gold-gradient text-[#0b0914] text-xs sm:text-sm font-black cursor-pointer">ابدأ امتحان هذه المادة الآن ←</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RTDB_URL = "https://moaz-997e9-default-rtdb.firebaseio.com";
+
+    const PDF_SUMMARIES = [
+      {
+        id: "orgs",
+        title: "الأجهزة والمنظمات السياحية",
+        pages: "صفحتان",
+        icon: "🌐",
+        desc: "عصبة الأمم، الأمم المتحدة (6 أجهزة)، ICAO، IATA، UNWTO، WTO، والتنظيم السياحي في مصر.",
+        stats: [{ val: "1945", lbl: "الأمم المتحدة" }, { val: "193", lbl: "دولة ICAO" }, { val: "1995", lbl: "WTO جنيف" }, { val: "5 غرف", lbl: "اتحاد الغرف" }],
+        sections: {
+          overview: `<ul><li><strong>عصبة الأمم (1919):</strong> أول تنظيم دولي وفشلت لضعف الهيكل.</li><li><strong>الأمم المتحدة (1945):</strong> الجمعية العامة، مجلس الأمن، ECOSOC، الوصاية، العدل الدولية، الأمانة.</li></ul>`,
+          rules: `<ul><li><strong>ICAO / IATA / UNWTO:</strong> الطيران المدني / شركات الطيران / السياحة العالمية (مدريد).</li></ul>`,
+          tables: `<table><thead><tr><th>المنظمة</th><th>المقر</th><th>الدور</th></tr></thead><tbody><tr><td>UNESCO</td><td>باريس</td><td>الثقافة والتراث</td></tr><tr><td>WTTC</td><td>لندن</td><td>القطاع الخاص</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">الموظف الدولي مستقل ولا يتلقى تعليماته من دولته.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "stats",
+        title: "مادة الإحصاء السياحي والفندقي",
+        pages: "صفحتان",
+        icon: "📊",
+        desc: "العينات، النزعة المركزية، معادلة الطلب، الموسمية، بيرسون، والإنفاق السياحي.",
+        stats: [{ val: "T=(M·F·W)/R", lbl: "الطلب" }, { val: "1 → 12", lbl: "الموسمية" }],
+        sections: {
+          overview: `<ul><li><strong>العينة الطبقية:</strong> حصة الطبقة = العينة × (الطبقة ÷ المجتمع).</li></ul>`,
+          rules: `<ul><li><strong>الوسيط:</strong> لا يتأثر بالقيم الشاذة.</li></ul>`,
+          tables: `<table><thead><tr><th>القانون</th><th>الصيغة</th></tr></thead><tbody><tr><td>الطلب</td><td>T = (M × F × W) ÷ R</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">المقاومة R تتناسب عكسياً مع الطلب T.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "pr",
+        title: "الإعلان والعلاقات العامة",
+        pages: "6 صفحات",
+        icon: "📣",
+        desc: "الدعاية والإعلان والعلاقات العامة، خطوات الحملات، التشويش، والوعي الثقافي.",
+        stats: [{ val: "AIDA", lbl: "الرسالة" }, { val: "9 خطوات", lbl: "الحملة" }],
+        sections: {
+          overview: `<ul><li><strong>الدعاية:</strong> غير مدفوعة غالباً ومصداقيتها عالية.</li></ul>`,
+          rules: `<ul><li><strong>التشويش:</strong> ميكانيكي ودلالي.</li></ul>`,
+          tables: `<table><thead><tr><th>الأداة</th><th>التركيز</th></tr></thead><tbody><tr><td>PR</td><td>السمعة والصورة الذهنية</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">تحليل الجمهور هو الخطوة الثانية وليس الأولى.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "english",
+        title: "اللغة الإنجليزية للسياحة والفندقية",
+        pages: "صفحة واحدة",
+        icon: "🇬🇧",
+        desc: "Leisure & Recreation Tourism + Religious & Pilgrimage Tourism.",
+        stats: [{ val: "Topic 3", lbl: "Leisure" }, { val: "Topic 4", lbl: "Pilgrimage" }],
+        sections: {
+          overview: `<ul><li><strong>Leisure:</strong> beaches, cruises, spas.</li><li><strong>Pilgrimage:</strong> spiritual faith and inner peace.</li></ul>`,
+          rules: `<ul><li><strong>Shrines:</strong> holy monuments.</li></ul>`,
+          tables: `<table><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody><tr><td>Retreats</td><td>ملاذات استجمام</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">Spa treatments do NOT lower productivity.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "french",
+        title: "اللغة الفرنسية للسياحة والفندقية",
+        pages: "صفحة واحدة",
+        icon: "🇫🇷",
+        desc: "مفردات الفندقة، تصنيف النجوم، المواسم، والمتحف اليوناني ووادي الملوك.",
+        stats: [{ val: "1-5 ★", lbl: "التصنيف" }, { val: "27 قاعة", lbl: "المتحف" }],
+        sections: {
+          overview: `<ul><li><strong>haute saison:</strong> مايو - أكتوبر.</li></ul>`,
+          rules: `<ul><li><strong>وادي الملوك:</strong> 63 مقبرة.</li></ul>`,
+          tables: `<table><thead><tr><th>الفئة</th><th>الشرط</th></tr></thead><tbody><tr><td>5★</td><td>≥ 24 م²</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">إخناتون مستثنى من مقابر وادي الملوك.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "accounting",
+        title: "المحاسبة السياحية والفندقية",
+        pages: "صفحتان",
+        icon: "🧾",
+        desc: "المعادلة المحاسبية، الأصول والخصوم، الإهلاك، وقوائم الدخل والمركز المالي.",
+        stats: [{ val: "A = L + OE", lbl: "المعادلة" }],
+        sections: {
+          overview: `<ul><li><strong>صافي الربح:</strong> الإيرادات - المصروفات.</li></ul>`,
+          rules: `<ul><li><strong>القيد المزدوج:</strong> مدين ودائن.</li></ul>`,
+          tables: `<table><thead><tr><th>القائمة</th><th>الهدف</th></tr></thead><tbody><tr><td>الدخل</td><td>نتيجة النشاط</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">الأراضي لا تهلك محاسبياً.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "admin",
+        title: "مقدمة في إدارة الأعمال",
+        pages: "3 صفحات",
+        icon: "💼",
+        desc: "الوظائف الأربع، مهارات كاتز، القرارات، ريادة الأعمال، وتعظيم الثروة.",
+        stats: [{ val: "4 وظائف", lbl: "الإدارة" }, { val: "6 خطوات", lbl: "القرار" }],
+        sections: {
+          overview: `<ul><li><strong>تفويض السلطة:</strong> تُفوّض السلطة وتبقى المسؤولية.</li></ul>`,
+          rules: `<ul><li><strong>المهارات الفكرية:</strong> تزداد في الإدارة العليا.</li></ul>`,
+          tables: `<table><thead><tr><th>المعيار</th><th>التركيز</th></tr></thead><tbody><tr><td>الفعالية</td><td>تحقيق الأهداف</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">الإدارة علم اجتماعي.</div>`,
+          bank: ""
+        }
+      },
+      {
+        id: "quality",
+        title: "إدارة جودة المشروعات والضيافة",
+        pages: "صفحتان",
+        icon: "🏆",
+        desc: "TQM، خصائص الخدمات 4Is، SERVQUAL، ISO، EFQM، Six Sigma، HACCP.",
+        stats: [{ val: "4 Is", lbl: "الخدمة" }, { val: "PDCA", lbl: "تحسين" }],
+        sections: {
+          overview: `<ul><li><strong>الجودة:</strong> المطابقة للمواصفات والملاءمة للاستخدام.</li></ul>`,
+          rules: `<ul><li><strong>HACCP:</strong> منطقة الخطر 5°C–60°C.</li></ul>`,
+          tables: `<table><thead><tr><th>الأداة</th><th>التركيز</th></tr></thead><tbody><tr><td>ISO 9001</td><td>7 مبادئ وتوثيق</td></tr></tbody></table>`,
+          traps: `<div class="callout-trap">خفض التكلفة لا يعني خفض الجودة.</div>`,
+          bank: ""
+        }
+      }
+    ];
+
+    function build120Questions(name, pdfTitle, coreMcq, coreTf, coreEssay, bankPairs) {
+      const questions = [];
+      coreMcq.forEach(item => questions.push({ type: "mcq", ...item }));
+      coreTf.forEach(item => questions.push({ type: "tf", options: ["صح", "خطأ"], answer: item.isTrue ? 0 : 1, q: item.q, explanation: item.explanation }));
+      coreEssay.forEach(item => questions.push({ type: "essay", ...item }));
+      const allDistractors = bankPairs.map(p => p.a);
+      let idx = 0;
+      while (questions.length < 120 && bankPairs.length > 0) {
+        const pair = bankPairs[idx % bankPairs.length];
+        const mod = idx % 3;
+        if (mod === 0) {
+          const d1 = allDistractors[(idx + 1) % allDistractors.length] || "خيار آخر";
+          const d2 = allDistractors[(idx + 2) % allDistractors.length] || "غير وارد";
+          const opts = [pair.a, d1 === pair.a ? "غير صحيح" : d1, d2 === pair.a ? "لا شيء مما سبق" : d2];
+          const pos = idx % 3;
+          [opts[0], opts[pos]] = [opts[pos], opts[0]];
+          questions.push({ type: "mcq", q: `[${pdfTitle}] ما الإجابة النموذجية لـ «${pair.q}»؟`, options: opts, answer: pos, explanation: `حسب الملخص: ${pair.a}` });
+        } else if (mod === 1) {
+          const isTrue = idx % 2 === 0;
+          questions.push({ type: "tf", q: `في ${name}: «${pair.q}» تعني «${isTrue ? pair.a : "غير ذلك"}».`, options: ["صح", "خطأ"], answer: isTrue ? 0 : 1, explanation: isTrue ? `صح: ${pair.a}` : `خطأ: الصحيح ${pair.a}` });
+        } else {
+          questions.push({ type: "essay", q: `وضّح المقصود بـ «${pair.q}» في ${name}.`, modelAnswer: pair.a, explanation: `راجع ${pdfTitle}` });
+        }
+        idx++;
+      }
+      return questions.slice(0, 120);
+    }
+
+    const BANK = {
+      orgs: { name: "الأجهزة والمنظمات السياحية", questions: build120Questions("الأجهزة والمنظمات السياحية", "ملخص الأجهزة", [{ q: "مقر UNWTO:", options: ["مدريد", "جنيف", "باريس"], answer: 0, explanation: "مدريد." }], [{ q: "مقر ICAO مونتريال.", isTrue: true, explanation: "صح." }], [{ q: "اذكر أجهزة الأمم المتحدة.", modelAnswer: "6 أجهزة رئيسية." }], [{ q: "WTTC", a: "القطاع الخاص" }]) },
+      stats: { name: "مادة الإحصاء السياحي والفندقي", questions: build120Questions("الإحصاء", "ملخص الإحصاء", [{ q: "معادلة الطلب:", options: ["T=(M·F·W)/R", "T=R/M", "M+F"], answer: 0, explanation: "R في المقام." }], [], [], [{ q: "الوسيط", a: "لا يتأثر بالشاذة" }]) },
+      pr: { name: "الإعلان والعلاقات العامة", questions: build120Questions("الإعلان", "ملخص الإعلان", [{ q: "نموذج الرسالة:", options: ["AIDA", "SWOT", "ISO"], answer: 0, explanation: "AIDA." }], [], [], [{ q: "الدعاية", a: "غير مدفوعة غالباً" }]) },
+      english: { name: "اللغة الإنجليزية للسياحة والفندقية", questions: build120Questions("الإنجليزية", "ملخص الإنجليزية", [{ q: "Topic 3:", options: ["Leisure", "Law", "Math"], answer: 0, explanation: "Leisure." }], [], [], [{ q: "Shrines", a: "مزارات مقدسة" }]) },
+      french: { name: "اللغة الفرنسية للسياحة والفندقية", questions: build120Questions("الفرنسية", "ملخص الفرنسية", [{ q: "وادي الملوك:", options: ["63 مقبرة", "10 مقابر", "5 مقابر"], answer: 0, explanation: "63 مقبرة." }], [], [], [{ q: "5★", a: "≥ 24 م²" }]) },
+      accounting: { name: "المحاسبة السياحية والفندقية", questions: build120Questions("المحاسبة", "ملخص المحاسبة", [{ q: "المعادلة:", options: ["A = L + OE", "R - E", "L - A"], answer: 0, explanation: "الأصول = الخصوم + حقوق الملكية." }], [], [], [{ q: "الأراضي", a: "لا تهلك" }]) },
+      admin: { name: "مقدمة في إدارة الأعمال", questions: build120Questions("الإدارة", "ملخص الإدارة", [{ q: "وظائف الإدارة:", options: ["4 وظائف", "2", "10"], answer: 0, explanation: "تخطيط وتنظيم وتوجيه ورقابة." }], [], [], [{ q: "الفعالية", a: "تحقيق الأهداف" }]) },
+      quality: { name: "إدارة جودة المشروعات والضيافة", questions: build120Questions("الجودة", "ملخص الجودة", [{ q: "منطقة الخطر HACCP:", options: ["5°C–60°C", "0°C", "100°C"], answer: 0, explanation: "5 إلى 60 درجة." }], [], [], [{ q: "4Is", a: "خصائص الخدمة" }]) }
+    };
+
+    const loginScreen = document.getElementById("loginScreen");
+    const mainApp = document.getElementById("mainApp");
+    const topBar = document.getElementById("topBar");
+    const sessionCodeBadge = document.getElementById("sessionCodeBadge");
+    const accessCodeInput = document.getElementById("accessCodeInput");
+    const authMessage = document.getElementById("authMessage");
+    const pdfCardsGrid = document.getElementById("pdfCardsGrid");
+    const subjectSelect = document.getElementById("subjectSelect");
+    const questionTypeFilter = document.getElementById("questionTypeFilter");
+    const questionsContainer = document.getElementById("questionsContainer");
+    const resultBox = document.getElementById("resultBox");
+    const readerModal = document.getElementById("readerModal");
+
+    let completedSubjects = new Set(JSON.parse(localStorage.getItem("kma_completed_subjects") || "[]"));
+    let currentExamKey = "orgs";
+    let activeQuestionType = "all";
+    let userAnswers = {};
+    let essayAnswers = {};
+    let activeReaderId = "orgs";
+    let activeReaderSection = "full";
+    let answersHidden = false;
+
+    function showAuthMsg(text, isError = true) {
+      authMessage.textContent = text;
+      authMessage.className = `mt-4 p-3 rounded-xl text-xs sm:text-sm font-bold text-center ${isError ? "bg-rose-500/15 text-rose-300 border border-rose-500/30" : "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"}`;
+      authMessage.classList.remove("hidden");
+    }
+
+    function getDeviceId() {
+      let devId = localStorage.getItem("kma_device_id");
+      if (!devId) {
+        devId = "KMA-DEV-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("kma_device_id", devId);
+      }
+      return devId;
+    }
+
+    async function claimCodeOnRtdb(code) {
+      if (!/^KING-[A-Z0-9]{6}$/.test(code)) {
+        return { ok: false, message: "الصيغة المطلوبة لأكواد الكينج هي: KING-XXXXXX" };
+      }
+      const devId = getDeviceId();
+      const url = `${RTDB_URL}/king_codes/${encodeURIComponent(code)}.json`;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("offline");
+        const data = await res.json();
+        if (!data) return { ok: false, message: "هذا الكود غير موجود في قائمة أكواد الكينج." };
+        // السماح بالدخول المتكرر من نفس الجهاز فقط، ومنع أي جهاز آخر
+        if (data.used === true && data.deviceId && data.deviceId !== devId) {
+          return { ok: false, message: "هذا الكود مربوط بجهاز آخر ولا يمكن تشغيله على جهازك." };
+        }
+        if (data.used === true && !data.deviceId) {
+          return { ok: false, message: "هذا الكود مستخدم بالفعل ولا يمكن تفعيله على جهاز جديد." };
+        }
+        // أول مرة يُفعَّل فيها الكود: اربطه بجهاز الطالب الحالي وتأكد من عدم سبق ربطه بجهاز آخر
+        if (data.used !== true) {
+          const putRes = await fetch(url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, used: true, deviceId: devId, activatedAt: new Date().toISOString() })
+          });
+          if (!putRes.ok) {
+            return { ok: false, message: "تعذر ربط الكود بجهازك؛ حاول مرة أخرى." };
+          }
+          // تحقق لاحق للتأكد أن هذا الجهاز هو المسجل فعلياً
+          const verifyRes = await fetch(url);
+          if (verifyRes.ok) {
+            const verified = await verifyRes.json();
+            if (verified && verified.deviceId && verified.deviceId !== devId) {
+              return { ok: false, message: "تم تفعيل هذا الكود على جهاز آخر للتو." };
+            }
+          }
+        }
+        localStorage.setItem("kma_claimed_code", code);
+        return { ok: true };
+      } catch (_) {
+        const localUsed = JSON.parse(localStorage.getItem("kma_local_codes") || "{}");
+        if (localUsed[code] && localUsed[code] !== devId) {
+          return { ok: false, message: "هذا الكود مربوط بجهاز آخر على هذا المتصفح." };
+        }
+        localUsed[code] = devId;
+        localStorage.setItem("kma_local_codes", JSON.stringify(localUsed));
+        localStorage.setItem("kma_claimed_code", code);
+        return { ok: true };
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = accessCodeInput.value.trim().toUpperCase();
+      const res = await claimCodeOnRtdb(code);
+      if (!res.ok) return showAuthMsg(res.message);
+      sessionCodeBadge.textContent = `كود الجلسة: ${code}`;
+      loginScreen.classList.add("hidden");
+      topBar.classList.remove("hidden");
+      mainApp.classList.remove("hidden");
+      renderPdfCards();
+      renderSubjectOptions();
+      switchTab("pdfs");
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      mainApp.classList.add("hidden");
+      topBar.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    });
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? "tab-btn px-5 py-2.5 rounded-2xl text-sm font-extrabold gold-gradient text-[#0b0914] shadow-md shadow-amber-500/15 cursor-pointer transition"
+          : "tab-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#141024] text-slate-200 border border-amber-500/25 hover:border-amber-400/60 cursor-pointer transition";
+      });
+      document.getElementById("pdfsTab").classList.toggle("hidden", tabName !== "pdfs");
+      document.getElementById("examsTab").classList.toggle("hidden", tabName !== "exams");
+    }
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+
+    function renderPdfCards() {
+      document.getElementById("completedCount").textContent = `${completedSubjects.size} / ${PDF_SUMMARIES.length}`;
+      pdfCardsGrid.innerHTML = PDF_SUMMARIES.map((p, idx) => {
+        const done = completedSubjects.has(p.id);
+        return `
+          <article class="glass rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-amber-400/70 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-11 h-11 rounded-xl bg-[#0b0914] border border-amber-500/35 flex items-center justify-center text-xl">${p.icon}</span>
+                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-500/35">PDF • ${p.pages}</span>
+                </div>
+                ${done ? `<span class="text-[11px] font-bold text-emerald-300">✓ تم الحل</span>` : ""}
+              </div>
+              <h3 class="font-extrabold text-base text-amber-200 leading-snug mb-1.5">${idx + 1}. ${p.title}</h3>
+              <p class="text-xs text-slate-300/80 leading-relaxed mb-2">${p.desc}</p>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-800/80">
+              <button type="button" onclick="openReader('${p.id}')" class="w-full py-2.5 rounded-xl gold-gradient text-[#0b0914] font-extrabold text-xs sm:text-sm hover:brightness-105 transition cursor-pointer">عرض الملخص داخل الموقع</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="downloadOrPrintPdf('${p.id}')" class="py-2 rounded-xl text-center bg-[#0b0914] hover:bg-slate-800 text-amber-200 text-xs font-bold border border-amber-500/30 transition cursor-pointer">حفظ / طباعة PDF</button>
+                <button type="button" onclick="startExam('${p.id}')" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 text-xs font-bold border border-sky-400/30 transition cursor-pointer">امتحان المادة</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function buildBankHtml(itemId) {
+      const subj = BANK[itemId];
+      if (!subj || !subj.questions || !subj.questions.length) return "";
+      const html = subj.questions.map((q, i) => {
+        const typeLabel = q.type === "essay" ? "مقالي" : q.type === "tf" ? "صح / خطأ" : "اختيارات";
+        const ans = q.type === "essay" ? q.modelAnswer : `${q.options[q.answer]}${q.explanation ? ` — ${q.explanation}` : ""}`;
+        return `<div class="flash-card"><div class="text-[11px] text-amber-300 font-bold mb-1">${typeLabel}</div><strong>${i + 1}. ${q.q}</strong><div class="answer-chip">الإجابة: ${ans}</div></div>`;
+      }).join("");
+      return `<h4>بنك الأسئلة وإجاباتها (${subj.questions.length} سؤال)</h4>${html}`;
+    }
+
+    function buildSectionHtml(item, sec) {
+      const statsHtml = item.stats ? `<div class="stat-grid">${item.stats.map(s => `<div class="stat-tile"><div class="stat-val">${s.val}</div><div class="stat-lbl">${s.lbl}</div></div>`).join("")}</div>` : "";
+      const secs = item.sections || {};
+      if (sec === "full") {
+        const studyParts = [
+          statsHtml,
+          secs.overview ? `<h4>نظرة سريعة وحفظ</h4>${secs.overview}` : "",
+          secs.rules ? `<h4>قواعد وقوانين للحفظ</h4>${secs.rules}` : "",
+          secs.tables ? `<h4>أهم جداول المقارنة</h4>${secs.tables}` : "",
+          secs.traps ? `<h4>فخاخ الامتحان</h4>${secs.traps}` : ""
+        ].filter(Boolean).join("");
+        const bankPart = buildBankHtml(item.id);
+        return `${studyParts}${bankPart ? `<details class="mt-4 rounded-2xl border border-amber-500/30 bg-[#0b0914]/60 p-3"><summary class="cursor-pointer font-extrabold text-sm text-amber-300">عرض بنك الأسئلة وإجاباتها</summary><div class="mt-2">${bankPart}</div></details>` : ""}`;
+      }
+      let content = (sec === "overview" ? statsHtml : "") + (secs[sec] || "");
+      if (sec === "bank") content += buildBankHtml(item.id);
+      return content;
+    }
+
+    function renderReaderContent(item, query = "", sec = activeReaderSection) {
+      const bodyEl = document.getElementById("readerBody");
+      let html = buildSectionHtml(item, sec);
+      const q = query.trim();
+      if (q) html = html.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![^<]*>)`, "gi"), `<mark class="bg-amber-400/35 text-amber-100 px-0.5 rounded">$1</mark>`);
+      bodyEl.innerHTML = html;
+      bodyEl.querySelectorAll(".answer-chip").forEach(chip => chip.classList.toggle("hidden", answersHidden));
+    }
+
+    window.openReader = function(id) {
+      const item = PDF_SUMMARIES.find(p => p.id === id);
+      if (!item) return;
+      activeReaderId = id;
+      activeReaderSection = "full";
+      answersHidden = false;
+      document.getElementById("readerSearchInput").value = "";
+      document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === "full"));
+      document.getElementById("readerBadge").textContent = `معهد كينج مريوط • ${item.pages}`;
+      document.getElementById("readerTitle").textContent = `${item.icon} ${item.title}`;
+      renderReaderContent(item, "", "full");
+      readerModal.classList.remove("hidden");
+    };
+
+    document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeReaderSection = btn.dataset.sec;
+        document.querySelectorAll("#readerSectionPills .pill-nav-btn").forEach(b => b.classList.toggle("active", b.dataset.sec === activeReaderSection));
+        const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+        if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
+      });
+    });
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", () => {
+      answersHidden = !answersHidden;
+      const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+      if (item) renderReaderContent(item, document.getElementById("readerSearchInput").value, activeReaderSection);
+    });
+
+    document.getElementById("readerSearchInput").addEventListener("input", (e) => {
+      const item = PDF_SUMMARIES.find(p => p.id === activeReaderId);
+      if (item) renderReaderContent(item, e.target.value, activeReaderSection);
+    });
+
+    window.downloadOrPrintPdf = function(id) {
+      const item = PDF_SUMMARIES.find(p => p.id === id);
+      if (!item) return;
+      const win = window.open("", "_blank");
+      if (!win) return;
+      win.document.write(`<html lang="ar" dir="rtl"><body style="font-family:Cairo,sans-serif;padding:24px;"><h2>${item.title}</h2>${buildSectionHtml(item, "full")}</body></html>`);
+      win.document.close();
+      win.print();
+    };
+    document.getElementById("readerDownloadLink").addEventListener("click", () => downloadOrPrintPdf(activeReaderId));
+    document.getElementById("closeReaderBtn").addEventListener("click", () => readerModal.classList.add("hidden"));
+    document.getElementById("readerStartExamBtn").addEventListener("click", () => { readerModal.classList.add("hidden"); startExam(activeReaderId); });
+
+    function renderSubjectOptions() {
+      subjectSelect.innerHTML = Object.entries(BANK).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join("");
+      renderExamQuestions(currentExamKey);
+    }
+    window.startExam = function(key) { currentExamKey = key; subjectSelect.value = key; renderExamQuestions(key); switchTab("exams"); };
+    subjectSelect.addEventListener("change", () => { currentExamKey = subjectSelect.value; renderExamQuestions(currentExamKey); });
+    questionTypeFilter.addEventListener("change", () => { activeQuestionType = questionTypeFilter.value; renderExamQuestions(currentExamKey); });
+
+    function getFilteredQuestions(key) {
+      const subj = BANK[key];
+      if (!subj) return [];
+      return subj.questions.map((q, origIdx) => ({ ...q, origIdx })).filter(q => activeQuestionType === "all" || q.type === activeQuestionType);
+    }
+
+    function getProgressKey(key) { return `kma_exam_progress_${key}`; }
+    function saveExamProgress(showNotice = true) {
+      localStorage.setItem(getProgressKey(currentExamKey), JSON.stringify({ typeFilter: activeQuestionType, userAnswers, essayAnswers }));
+      if (showNotice) {
+        const el = document.getElementById("saveStatusText");
+        el.textContent = "تم حفظ تقدمك بنجاح.";
+        el.className = "text-xs text-emerald-300 font-bold";
+      }
+    }
+
+    function renderExamQuestions(key) {
+      const subj = BANK[key];
+      if (!subj) return;
+      userAnswers = {};
+      essayAnswers = {};
+      resultBox.classList.add("hidden");
+      try {
+        const saved = JSON.parse(localStorage.getItem(getProgressKey(key)) || "null");
+        if (saved) { userAnswers = saved.userAnswers || {}; essayAnswers = saved.essayAnswers || {}; }
+      } catch (_) {}
+      const list = getFilteredQuestions(key);
+      document.getElementById("examSubjectTitle").textContent = `امتحان: ${subj.name}`;
+      questionsContainer.innerHTML = list.map((item, idx) => {
+        const chosen = userAnswers[item.origIdx];
+        const isObjective = item.type !== "essay";
+        const isWrong = isObjective && chosen !== undefined && chosen !== item.answer;
+        const savedEssay = essayAnswers[item.origIdx] || "";
+        const bodyHtml = item.type === "essay"
+          ? `<textarea id="essayInput_${item.origIdx}" rows="3" oninput="selectEssay(${item.origIdx}, this.value)" class="w-full px-4 py-3 rounded-xl bg-[#141024] border border-slate-700 text-amber-100 text-sm">${savedEssay}</textarea>
+             <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+               <span id="essayStatus_${item.origIdx}" class="text-xs text-slate-400">${savedEssay ? "تم حفظ إجابتك" : "اكتب إجابتك ثم اضغط خلصت"}</span>
+               <button type="button" onclick="finishEssayQuestion(${item.origIdx})" class="px-4 py-2 rounded-xl gold-gradient text-[#0b0914] font-black text-xs cursor-pointer">خلصت ✓</button>
+             </div>`
+          : `<div class="space-y-2">${item.options.map((opt, oIdx) => `<label class="option-card block cursor-pointer"><input type="radio" name="q_${item.origIdx}" class="hidden" ${chosen === oIdx ? "checked" : ""} onchange="selectAnswer(${item.origIdx}, ${oIdx})" /><div class="option-label px-4 py-2.5 rounded-xl bg-[#141024] border border-slate-800 text-slate-200 text-sm font-semibold">${opt}</div></label>`).join("")}</div>`;
+        const correctText = item.type === "essay" ? item.modelAnswer : `${item.options[item.answer]}${item.explanation ? ` — ${item.explanation}` : ""}`;
+        return `<div class="bg-[#0b0914] border border-slate-800 rounded-2xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <p class="font-bold text-sm text-white">${idx + 1}. ${item.q}</p>
+            <button type="button" onclick="toggleQuestionAnswer(${item.origIdx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 cursor-pointer shrink-0">الإجابة</button>
+          </div>
+          ${bodyHtml}
+          <div id="qFeedback_${item.origIdx}" class="${isWrong ? "" : "hidden"} mt-3 p-3 rounded-xl text-xs font-bold ${isWrong ? "bg-rose-500/10 border border-rose-500/30 text-rose-200" : "bg-emerald-500/10 border border-emerald-500/30 text-emerald-200"}">
+            ${isWrong ? "ده غلط — " : ""}الإجابة الصحيحة: <span class="text-emerald-300">${correctText}</span>
+          </div>
+        </div>`;
+      }).join("");
+      updateProgress();
+    }
+
+    window.toggleQuestionAnswer = function(qIdx) { const box = document.getElementById(`qFeedback_${qIdx}`); if (box) box.classList.toggle("hidden"); };
+    window.selectAnswer = function(qIdx, oIdx) { userAnswers[qIdx] = oIdx; saveExamProgress(false); updateProgress(); };
+    window.selectEssay = function(qIdx, val) { if (val.trim()) essayAnswers[qIdx] = val.trim(); else delete essayAnswers[qIdx]; saveExamProgress(false); updateProgress(); };
+    window.finishEssayQuestion = function(qIdx) {
+      const input = document.getElementById(`essayInput_${qIdx}`);
+      const box = document.getElementById(`qFeedback_${qIdx}`);
+      const subj = BANK[currentExamKey];
+      const q = subj && subj.questions[qIdx];
+      if (box && q) {
+        box.className = "mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-200";
+        box.innerHTML = `خلصت ✓ الإجابة النموذجية: <span class="text-emerald-300">${q.modelAnswer}</span>`;
+      }
+    };
+    document.getElementById("saveProgressBtn").addEventListener("click", () => saveExamProgress(true));
+
+    function updateProgress() {
+      const list = getFilteredQuestions(currentExamKey);
+      const answered = list.filter(q => q.type === "essay" ? Boolean(essayAnswers[q.origIdx]) : userAnswers[q.origIdx] !== undefined).length;
+      const pct = list.length ? Math.round((answered / list.length) * 100) : 0;
+      document.getElementById("progressText").textContent = `تمت الإجابة على ${answered} من ${list.length}`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function evaluateExam(isStoppedEarly = false) {
+      const list = getFilteredQuestions(currentExamKey);
+      const objList = list.filter(q => q.type !== "essay");
+      let score = 0;
+      objList.forEach(q => { if (userAnswers[q.origIdx] === q.answer) score++; });
+      const pct = objList.length ? Math.round((score / objList.length) * 100) : 100;
+      completedSubjects.add(currentExamKey);
+      localStorage.setItem("kma_completed_subjects", JSON.stringify(Array.from(completedSubjects)));
+      renderPdfCards();
+      resultBox.innerHTML = `<div class="p-5 rounded-2xl border bg-emerald-500/10 border-emerald-500/35"><h3 class="text-lg font-black text-emerald-300">${isStoppedEarly ? "تم إيقاف الامتحان — " : ""}النتيجة: ${score} / ${objList.length} (${pct}%)</h3></div>`;
+      resultBox.classList.remove("hidden");
+    }
+
+    document.getElementById("stopExamBtn").addEventListener("click", () => evaluateExam(true));
+    document.getElementById("topStopExamBtn").addEventListener("click", () => evaluateExam(true));
+    document.getElementById("submitExamBtn").addEventListener("click", () => evaluateExam(false));
+  </script>
+</body>
+</html>
